@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Tra cứu dự án đầu tư thành phố Cần Thơ</title>
 <meta name="claude:search" content="Trang tra cứu dự án đầu tư tại thành phố Cần Thơ, gồm hai tab: dự án mời gọi đầu tư đến năm 2030 và dự án đầu tư trực tiếp nước ngoài. Có tìm kiếm, bộ lọc, xuất và nhập tệp CSV.">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Montserrat:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Inter:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{box-sizing:border-box;--bg:#f3f6f7;--card:#fff;--ink:#132a33;--mute:#566b73;--line:#d3dee1;--main:#075e6e;--on:#fff;--tag:#e1eff1;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1b20;--card:#17272e;--ink:#e6eff1;--mute:#9db2b9;--line:#2b414a;--main:#5cc3d1;--on:#06242b;--tag:#1f3a42}}
@@ -145,14 +145,106 @@ header::after{content:"Cập nhật tháng 12 năm 2026";position:absolute;right
 @media(max-width:600px){header::after{top:auto;bottom:6px;transform:none;right:10px;font-size:.72rem}}
 .tabs .brand span{white-space:nowrap!important;max-width:none!important;font-size:.9rem!important;line-height:1.2}
 @media(max-width:1100px){.tabs .brand span{display:none}}
+.cats button,.cats button:last-child{display:grid!important;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:3px;align-items:center;text-align:left}
+.cats button i{grid-row:1/3;align-self:center}
+.cats button strong{grid-column:2;grid-row:1;display:block;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.3}
+.cats button span{grid-column:2;grid-row:2;justify-self:start;white-space:nowrap}
+.cats{max-height:calc(100vh - var(--tb) - var(--hh) - 30px)!important}
+@media(min-width:761px){.cols{grid-template-columns:290px minmax(0,1fr)!important}}
+.cats button,.cats button:last-child{min-height:60px;padding:10px 14px 13px 12px!important;column-gap:12px!important;row-gap:2px!important;align-content:center}
+.cats button i{width:38px!important;height:38px!important;font-size:1.2rem!important;line-height:1;border-radius:11px!important}
+.cats button{grid-template-columns:38px minmax(0,1fr)!important}
+.cats button strong{font-size:.9rem!important;font-weight:600;line-height:1.28!important;align-self:end}
+.cats button span{font-size:.76rem!important;font-weight:600;line-height:1.5;padding:0 9px!important;align-self:start;margin-top:2px}
+.cats .hd{padding:2px 6px 0}
+/* cột bên phải */
+.bar:not(.io) input{flex:1 1 280px}.bar:not(.io) select{flex:0 1 210px}
+.io{gap:8px;margin-top:6px}
+.io button,.io .file{min-height:38px;padding:0 14px;display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.note.st{margin:10px 2px}
+details{margin-bottom:10px!important}
+summary{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px 10px!important;padding:14px 16px!important}
+summary b{order:1;flex:1 1 calc(100% - 130px)!important;grid-column:auto!important;font-size:1.02rem!important;line-height:1.35!important}
+summary::after{order:2;flex:0 0 auto;grid-column:auto!important;justify-self:auto!important;white-space:nowrap}
+summary .tag{order:3;grid-column:auto!important;font-size:.82rem;padding:2px 10px;border-radius:99px}
+summary .area{order:4;grid-column:auto!important;font-size:.82rem;padding:2px 10px;border-radius:99px}
+summary span:last-child:not(.tag):not(.area){order:5;flex:1 1 100%;grid-column:auto!important;color:var(--mute);font-size:.92rem}
+dl{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px 24px!important;padding:14px 16px 16px!important}
+dl>div.wide{grid-column:1/-1}
+dt{font-size:.76rem!important;font-weight:700!important;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:2px}
+dd{font-size:.95rem;line-height:1.55}
+@media(max-width:700px){dl{grid-template-columns:minmax(0,1fr)!important}summary b{flex-basis:calc(100% - 110px)!important}}
+.cats button strong{text-wrap:balance;hyphens:manual}
+.cats button,.cats button:last-child{align-items:center}
+.stats{flex-wrap:wrap}.stats div{flex:1 1 170px;justify-content:center}
+main{padding-top:10px!important}
+.cats{top:calc(var(--tb) + var(--hh) + 10px)!important}
+/* thẻ số liệu gọn */
+.stats{display:flex!important;flex-wrap:wrap;gap:8px!important;margin:0 0 10px!important}
+.stats div{flex:0 0 auto!important;display:inline-flex;align-items:center;gap:6px;padding:5px 14px!important;border-radius:99px!important;font-size:.85rem;line-height:1.2;text-align:left}
+.stats i{font-size:1rem!important;line-height:1}
+.stats b{font-size:1.02rem!important;margin:0 2px 0 0!important}
+/* danh mục một dòng */
+.cats button strong{white-space:nowrap!important;text-wrap:nowrap!important;font-size:.82rem!important}
+.cats button,.cats button:last-child{min-height:54px!important;padding:9px 14px 12px 10px!important;column-gap:10px!important}
+.cats button{grid-template-columns:34px max-content!important}
+.cats button i{width:34px!important;height:34px!important;font-size:1.1rem!important}
+@media(min-width:761px){.cols{grid-template-columns:fit-content(420px) minmax(0,1fr)!important}}
+/* phông chữ: gần giống giao diện Claude */
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif!important;font-size:15px}
+header h1{font-family:'Source Serif 4',Georgia,'Times New Roman',serif!important;font-weight:700!important;letter-spacing:.01em}
+header p,.tabs .brand,.tabs button{font-family:'Inter',system-ui,sans-serif!important}
+header p{font-weight:500!important}
+/* điện thoại */
+@media(max-width:760px){
+:root{--tb:52px;--hh:64px}
+html,body{overflow-x:hidden}
+main{padding:10px 12px 28px!important}
+.topbar .tabs{padding:0 6px!important;gap:4px!important}
+.tabs button[role=tab]{flex:1 1 0;min-width:0;white-space:normal!important;text-align:center;line-height:1.15;font-size:.78rem!important;padding:6px 4px!important}
+.tabs button[role=tab][aria-selected=true]::after{left:6px;right:6px}
+.tabs .th{flex:none;margin:0 0 0 2px!important;padding:0!important;width:38px;height:38px;border-radius:50%!important;font-size:0!important}
+.tabs .th::after{font-size:1.1rem;line-height:38px;display:block;text-align:center}
+.tabs .th[data-m=auto]::after{content:"🌓"}.tabs .th[data-m=light]::after{content:"☀️"}.tabs .th[data-m=dark]::after{content:"🌙"}
+header{flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:3px;padding:6px 12px!important}
+header .w{padding-right:0!important}
+header h1{font-size:.88rem!important;line-height:1.2!important}
+header::after{position:static!important;transform:none!important;font-size:.7rem!important;opacity:.9}
+/* danh mục thành dải chip */
+.cols{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+.cats{position:static!important;flex-direction:row!important;overflow-x:auto!important;overflow-y:hidden!important;max-height:none!important;gap:8px!important;padding:2px 2px 8px!important;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.cats .hd{display:none}
+.cats button,.cats button:last-child{display:inline-flex!important;flex:0 0 auto;align-items:center;min-height:42px!important;min-width:0!important;padding:6px 12px 6px 8px!important;border-radius:99px!important;gap:8px!important;scroll-snap-align:start}
+.cats button::after{display:none}
+.cats button i{width:28px!important;height:28px!important;font-size:.95rem!important;border-radius:50%!important}
+.cats button strong{font-size:.82rem!important}
+.cats button span{font-size:.72rem!important;margin:0!important;padding:0 7px!important}
+.cats button:hover{transform:none}
+/* thống kê, bộ lọc, nút */
+.stats{gap:6px!important}.stats div{padding:4px 10px!important;font-size:.78rem}.stats b{font-size:.92rem!important}
+.bar:not(.io){position:static!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;padding:0!important}
+.bar:not(.io) input{grid-column:1/-1;flex:none}.bar:not(.io) .f1{display:none}
+.bar:not(.io) :is(input,select){width:100%;min-height:44px;font-size:16px}
+.io{display:grid!important;grid-template-columns:1fr 1fr;gap:8px!important}
+.io button,.io .file{min-height:44px;justify-content:center;text-align:center;font-size:.8rem;line-height:1.2;padding:4px 8px}
+/* thẻ và bảng */
+summary{padding:12px 14px!important}
+summary b{font-size:.98rem!important;flex-basis:calc(100% - 96px)!important}
+summary::after{font-size:.82rem}
+dl{padding:12px 14px 14px!important}
+.tw{max-height:72vh}.tw table{font-size:.8rem}.tw th,.tw td{padding:6px 8px}
+.more{width:100%;min-height:46px}
+}
+@media(max-width:380px){.tabs button[role=tab]{font-size:.72rem!important}header h1{font-size:.8rem!important}}
 </style>
 </head>
 <body>
 <div class="topbar"><nav class="tabs" role="tablist"><button role="tab" id="t_a">📋 Dự án mời gọi đầu tư</button><button role="tab" id="t_b">🌐 Dự án FDI</button></nav></div>
 <section id="p_a" role="tabpanel"><header><svg class="art" viewBox="0 0 400 120" aria-hidden="true"><circle cx="330" cy="28" r="16" fill="#ffd166"/><path fill="#fff" opacity=".35" d="M20 90V55h25v35zm32 0V35h22v55zm29 0V65h30V50l15 15V50l15 15v25z"/><path stroke="#fff" stroke-width="3" fill="none" d="M140 90H390M260 90V20M260 22L180 90M260 22L340 90M260 45L210 90M260 45L310 90"/><path stroke="#8fd8e0" stroke-width="4" fill="none" d="M0 102q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></svg><div class="w"><h1>Tra cứu dự án kêu gọi đầu tư</h1><p>Danh mục mời gọi đầu tư vào thành phố Cần Thơ đến năm 2030 (đợt 1, 2)</p></div></header>
 <main class="w">
-<div id="stats_a" class="stats"><div><i>📋</i><b></b>dự án</div><div><i>🗂️</i><b></b>lĩnh vực</div><div><i>🗺️</i><b></b>xã, phường</div></div>
 <div class="cols"><nav id="cats_a" class="cats" aria-label="Lĩnh vực"></nav><div>
+<div id="stats_a" class="stats"><div><i>📋</i><b></b>dự án</div><div><i>🗂️</i><b></b>lĩnh vực</div><div><i>🗺️</i><b></b>xã, phường</div></div>
+
 <div class="bar">
 <input id="q_a" class="q" type="search" placeholder="Tìm nhanh (nhấn / để nhập, có thể không dấu)" aria-label="Từ khóa">
 <select id="f1_a" class="f1" aria-label="Lĩnh vực"></select>
@@ -168,8 +260,9 @@ header::after{content:"Cập nhật tháng 12 năm 2026";position:absolute;right
 </section>
 <section id="p_b" role="tabpanel"><header><svg class="art" viewBox="0 0 400 120" aria-hidden="true"><circle cx="330" cy="28" r="16" fill="#ffd166"/><path fill="#fff" opacity=".35" d="M20 90V55h25v35zm32 0V35h22v55zm29 0V65h30V50l15 15V50l15 15v25z"/><path stroke="#fff" stroke-width="3" fill="none" d="M140 90H390M260 90V20M260 22L180 90M260 22L340 90M260 45L210 90M260 45L310 90"/><path stroke="#8fd8e0" stroke-width="4" fill="none" d="M0 102q25-10 50 0t50 0t50 0t50 0t50 0t50 0t50 0t50 0"/></svg><div class="w"><h1>Danh mục dự án đầu tư trực tiếp nước ngoài</h1><p>Trên địa bàn thành phố Cần Thơ</p></div></header>
 <main class="w">
-<div id="stats_b" class="stats"><div><i>📋</i><b></b>dự án</div><div><i>🗂️</i><b></b>lĩnh vực</div><div><i>🗺️</i><b></b>quốc gia, vùng lãnh thổ</div><div><i>💵</i><b></b>USD vốn đăng ký</div></div>
 <div class="cols"><nav id="cats_b" class="cats" aria-label="Lĩnh vực"></nav><div>
+<div id="stats_b" class="stats"><div><i>📋</i><b></b>dự án</div><div><i>🗂️</i><b></b>lĩnh vực</div><div><i>🗺️</i><b></b>quốc gia, vùng lãnh thổ</div><div><i>💵</i><b></b>USD vốn đăng ký</div></div>
+
 <div class="bar">
 <input id="q_b" class="q" type="search" placeholder="Tìm nhanh (nhấn / để nhập, có thể không dấu)" aria-label="Từ khóa">
 <select id="f1_b" class="f1" aria-label="Lĩnh vực"></select>
@@ -455,6 +548,10 @@ const p=String(!t.some(x=>x.getAttribute('aria-pressed')==='true'));if(all.getAt
 all.onclick=()=>{const on=tiles().find(x=>x.getAttribute('aria-pressed')==='true');if(on)on.click()};
 new MutationObserver(paint).observe(c,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:['aria-pressed']});
 paint()})})();
+</script>
+<script>
+document.querySelectorAll('.list').forEach(l=>{const w=()=>l.querySelectorAll('dl>div').forEach(x=>{const d=x.querySelector('dd');if(d&&d.textContent.length>70)x.classList.add('wide')});
+new MutationObserver(w).observe(l,{childList:true});w()});
 </script>
 </body>
 </html>
